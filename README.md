@@ -1,9 +1,9 @@
 # Vigil — ECCN Disclosure & Non-Publication Determination
 
 **Principal Investigator:** Bo Shang · Trenchwork  
-**Date:** July 4, 2026  
-**Classification of this document:** EAR99 (public disclosure only)  
-**Classification of the non-public implementation:** 4D004 / Category 5 Part 2
+**Updated:** July 4, 2026  
+**Classification of this document:** EAR99 (public analysis)  
+**Status:** Repository is private. npm package `@anvilwing/vigil` (v2.0.29) is live — removal recommended pending BIS review.
 
 ---
 
@@ -244,11 +244,26 @@ For the foregoing reasons — spanning US export controls, ITAR, international c
 
 None of the above steps have been completed. The non-public implementation remains non-public for these reasons.
 
-### 7.2 What HAS Been Published (EAR99)
+### 7.2 Current Publication Status
 
-The following components have been determined to be EAR99 (publicly available, not controlled) and published at `github.com/Aroxora/vigil-autonomous-weapons-poc`:
+**The repository `github.com/Aroxora/vigil-autonomous-weapons-poc` is currently PRIVATE.** It is not publicly accessible. This is the correct posture pending BIS classification.
 
-- Architecture descriptions and POC documentation
+**The npm package `@anvilwing/vigil` (v2.0.29) was published and remains live on the npm registry.** This constitutes a potential unauthorized export of 4D004-classified software. The package's `files` array includes:
+- `dist/` — Compiled TypeScript containing operational tool implementations (Forge payload generator, Chimera C2 fabric, exploit chaining engine)
+- `agents/` — Unrestricted-mode agent rulebook (since corrected — PRC legal authorization claims and Chinese offensive labels removed)
+- `scripts/` — MCP servers and security analysis tooling
+
+**Recommended immediate action:**
+```
+npm unpublish @anvilwing/vigil@2.0.29
+npm deprecate @anvilwing/vigil "Unpublished pending ECCN review — 4D004 classification"
+```
+
+The npm publication predates the current legal analysis. The developer was not aware of the full ECCN implications at the time of publication. The package should be removed from the public npm registry pending BIS classification determination.
+
+### 7.3 What Could Be Published (EAR99) If Approved
+
+- Architecture descriptions and POC documentation (if published)
 - Conceptual tool type definitions (not working implementations)
 - Agent loop architecture descriptions
 - ECCN classification analysis
